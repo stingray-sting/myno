@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* ---- Palette: Old-World Athenaeum ---- */
+  --color-ink: #16100a;
+  --color-walnut: #2b1c12;
+  --color-walnut-light: #3e2a1a;
+  --color-saddle: #6b4a30;
+  --color-saddle-light: #8a6440;
+  --color-parchment: #f2e7ce;
+  --color-parchment-dim: #e6d7b8;
+  --color-beige: #ddc9a3;
+  --color-cream: #faf4e6;
+  --color-gold: #c9a24b;
+  --color-gold-bright: #e2c273;
+  --color-brass: #a9812f;
+  --color-ember: #b5482f;
+  --color-forest: #3f5b45;
+  --color-plum: #5c3a4e;
+  --color-slate-book: #3a4d5c;
+
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --shadow-book: 0 10px 30px -8px rgba(0,0,0,0.45), 0 2px 6px rgba(0,0,0,0.3);
+  --shadow-shelf: inset 0 -12px 20px -10px rgba(0,0,0,0.55);
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+/* Custom scrollbar to match the library theme */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-saddle);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.dark ::-webkit-scrollbar-thumb { background: var(--color-gold); background-clip: content-box; }
+
+/* Wood grain texture used behind shelves */
+.wood-grain {
+  background-image:
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 3px),
+    linear-gradient(180deg, var(--color-saddle-light), var(--color-saddle) 60%, var(--color-walnut));
+}
+
+.paper-texture {
+  background-image: radial-gradient(rgba(0,0,0,0.035) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+.gold-ring:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
